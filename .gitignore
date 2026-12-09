@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+config.yml
+.cloudflared/
+cloudflared/*.json
+
+# Local certificates and private keys
+*.pem
+*.pfx
+*.key
+*.crt
+/ssl/
+/certs/
+
+# Local databases and runtime files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# Local backups
+/server-backup.js
+*.bak
+*~
+

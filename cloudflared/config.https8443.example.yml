@@ -1,0 +1,20 @@
+# Cloudflare Tunnel config (example)
+# Place as: %USERPROFILE%\.cloudflared\config.yml
+
+# Replace with your tunnel UUID
+tunnel: <YOUR_TUNNEL_UUID>
+
+# Replace with the credentials file created by `cloudflared tunnel create`
+credentials-file: C:\Users\<YOU>\.cloudflared\<YOUR_TUNNEL_UUID>.json
+
+ingress:
+  - hostname: www.vibelo.live
+    service: https://127.0.0.1:8443
+    originRequest:
+      # For self-signed / local certs; remove if you have a valid cert trusted by cloudflared
+      noTLSVerify: true
+  - hostname: vibelo.live
+    service: https://127.0.0.1:8443
+    originRequest:
+      noTLSVerify: true
+  - service: http_status:404

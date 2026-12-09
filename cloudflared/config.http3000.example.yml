@@ -1,0 +1,15 @@
+# Cloudflare Tunnel config (example)
+# Place as: %USERPROFILE%\.cloudflared\config.yml
+
+# Replace with your tunnel UUID
+tunnel: <YOUR_TUNNEL_UUID>
+
+# Replace with the credentials file created by `cloudflared tunnel create`
+credentials-file: C:\Users\<YOU>\.cloudflared\<YOUR_TUNNEL_UUID>.json
+
+ingress:
+  - hostname: www.vibelo.live
+    service: http://127.0.0.1:3000
+  - hostname: vibelo.live
+    service: http://127.0.0.1:3000
+  - service: http_status:404
